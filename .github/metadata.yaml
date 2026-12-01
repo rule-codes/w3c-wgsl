@@ -1,0 +1,11 @@
+description: "W3C WGSL for Swift: WebGPU's shading language as values, and their text."
+topics:
+  - standards
+  - w3c
+  - wgsl
+  - webgpu
+  - shading-language
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
