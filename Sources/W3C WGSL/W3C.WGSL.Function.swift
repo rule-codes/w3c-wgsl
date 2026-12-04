@@ -40,7 +40,7 @@ extension W3C.WGSL.Function {
             (parameter.attribute.map { "\($0) " } ?? "") + "\(parameter.name): \(parameter.kind)"
         }
         let attribute =
-            compute.map { "@compute @workgroup_size(\($0.map(String.init).joined(separator: ", ")))\n" } ?? stage.map { "@\($0.rawValue)\n" } ?? ""
+            compute.map { "@compute @workgroup_size(\($0.map(String.init).joined(separator: ", ")))\n" } ?? stage.map { stage in "@\(stage.rawValue)\n" } ?? ""
         let gives = result.map { " -> " + (given.map { "\($0) " } ?? "") + "\($0)" } ?? ""
         return attribute + "fn \(name)(\(list.joined(separator: ", ")))" + gives
     }
