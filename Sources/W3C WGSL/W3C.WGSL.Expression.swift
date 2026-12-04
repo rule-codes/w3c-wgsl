@@ -20,39 +20,6 @@ extension W3C.WGSL {
     }
 }
 
-extension W3C.WGSL.Expression {
-    /// A prefix operator, by its spelling.
-    public enum Unary: String, Sendable, Hashable, CaseIterable {
-        case minus = "-"
-        case complement = "~"
-        case not = "!"
-        /// The reference to a place, as an atomic operation takes it.
-        case address = "&"
-    }
-
-    /// An infix operator, by its spelling.
-    public enum Binary: String, Sendable, Hashable, CaseIterable {
-        case plus = "+"
-        case minus = "-"
-        case times = "*"
-        case over = "/"
-        case remainder = "%"
-        case and = "&"
-        case or = "|"
-        case xor = "^"
-        case left = "<<"
-        case right = ">>"
-        case equal = "=="
-        case unequal = "!="
-        case less = "<"
-        case greater = ">"
-        case atMost = "<="
-        case atLeast = ">="
-        case both = "&&"
-        case either = "||"
-    }
-}
-
 extension W3C.WGSL.Expression: CustomStringConvertible {
     public var description: String {
         switch self {

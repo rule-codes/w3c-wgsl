@@ -27,9 +27,11 @@ extension W3C.WGSL.Statement {
         case .var(let kind, let name, let value): return [indent + "var \(name): \(kind)" + (value.map { " = \($0)" } ?? "") + ";"]
         case .assign(let place, let value): return [indent + "\(place) = \(value);"]
         case .call(let name, let arguments): return [indent + "\(W3C.WGSL.Expression.call(name, arguments));"]
+
         case .if(let condition, let then, let otherwise):
             let tail = otherwise.isEmpty ? [indent + "}"] : [indent + "} else {"] + inner(otherwise) + [indent + "}"]
             return [indent + "if (\(condition)) {"] + inner(then) + tail
+
         case .loop(let body): return [indent + "loop {"] + inner(body) + [indent + "}"]
         case .break: return [indent + "break;"]
         case .continue: return [indent + "continue;"]
