@@ -69,6 +69,44 @@ extension `WGSL Tests` {
         }
 
         @Test
+        func `Equal values give equal text`() {
+            func entry() -> W3C.WGSL.Source {
+                W3C.WGSL.Source([
+                    .constant(.f32, "half", .f32(0x3F00_0000)),
+                    .function(.init(compute: [8, 1, 1], name: "run", parameters: [], body: [.let("a", .binary(.u32(1), .plus, .i32(-2)))])),
+                ])
+            }
+            let first = entry()
+            let second = entry()
+            #expect(first == second)
+            #expect(first.text == second.text)
+            #expect(W3C.WGSL.Expression.f32(0x8000_0000).description != W3C.WGSL.Expression.f32(0).description)
+        }
+
+        @Test
+        func `An f32 constant survives exactly as its bit pattern, NaN included`() {
+            #expect(W3C.WGSL.Expression.f32(0x7FC0_0001).description == "bitcast<f32>(2143289345u)")
+            #expect(W3C.WGSL.Expression.f32(0xFFC0_0000).description == "bitcast<f32>(4290772992u)")
+            #expect(W3C.WGSL.Expression.f32(0xFF80_0000).description == "bitcast<f32>(4286578688u)")
+        }
+
+        @Test
+        func `A name is written as it is given, unchecked`() {
+            let source = W3C.WGSL.Source([
+                .constant(.u32, "fn", .name("undeclared")),
+                .constant(.u32, "fn", .binary(.name("x y"), .plus, .u32(1))),
+            ])
+            #expect(
+                source.text == """
+                    const fn: u32 = undeclared;
+
+                    const fn: u32 = x y + 1u;
+
+                    """
+            )
+        }
+
+        @Test
         func `A vertex and a fragment stage are written with their places, built-ins, textures and sampler`() {
             let handed = W3C.WGSL.Structure(
                 name: "Handed",
