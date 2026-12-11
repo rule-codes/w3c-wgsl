@@ -1,12 +1,8 @@
 extension W3C.WGSL {
-    /// A function, or an entry point of a compute shader or of a stage that draws.
     public struct Function: Sendable, Hashable {
-        /// The workgroup's size for an entry point of a compute shader, or nil.
         public var compute: [Int]?
-        /// The stage an entry point that draws is, or nil.
         public var stage: Stage?
         public var result: Kind?
-        /// What an entry point's result is, when it is not a structure whose members say so.
         public var given: Attribute?
         public var name: String
         public var parameters: [Parameter]
@@ -34,7 +30,6 @@ extension W3C.WGSL {
 
 extension W3C.WGSL.Function {
 
-    /// The first line, without the body.
     var head: String {
         let list = parameters.map { parameter in
             (parameter.attribute.map { "\($0) " } ?? "") + "\(parameter.name): \(parameter.kind)"

@@ -1,6 +1,5 @@
 extension W3C.WGSL.Function {
 
-    /// A built-in value an entry point is handed, by its spelling.
     public enum Builtin: String, Sendable, Hashable, CaseIterable {
         case globalInvocationID = "global_invocation_id"
         case localInvocationID = "local_invocation_id"

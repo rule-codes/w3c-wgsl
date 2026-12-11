@@ -1,6 +1,5 @@
 extension W3C.WGSL.Function {
 
-    /// A parameter, with what an entry point is handed in it.
     public struct Parameter: Sendable, Hashable {
         public var kind: W3C.WGSL.Kind
         public var name: String

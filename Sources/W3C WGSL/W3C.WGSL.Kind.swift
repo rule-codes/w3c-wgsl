@@ -1,19 +1,12 @@
 extension W3C.WGSL {
-    /// A type.
     public indirect enum Kind: Sendable, Hashable {
         case scalar(Scalar)
-        /// A vector of two to four scalars.
         case vector(Scalar, Int)
-        /// An array of a number of elements, or of as many as its buffer holds.
         case array(Kind, Int?)
         case structure(String)
-        /// A texture of two dimensions that is only written, in a texel format such as `rgba8unorm`.
         case storageTexture(String)
-        /// A texture of two dimensions read as vectors of `f32`.
         case texture
-        /// What reads a texture between its texels.
         case sampler
-        /// A scalar that atomic operations read and write.
         case atomic(Scalar)
     }
 }

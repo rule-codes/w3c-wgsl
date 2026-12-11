@@ -1,5 +1,4 @@
 extension W3C.WGSL {
-    /// Source text: declarations in order.
     public struct Source: Sendable, Hashable {
         public var items: [Item]
 
@@ -11,7 +10,6 @@ extension W3C.WGSL {
 
 extension W3C.WGSL.Source {
 
-    /// The text.
     public var text: String {
         items.map { item in
             switch item {

@@ -1,13 +1,8 @@
 extension W3C.WGSL {
-    /// An address space a variable declared outside functions lives in, by its spelling.
     public enum Space: Sendable, Hashable {
-        /// One copy for each invocation, which only it reads and writes.
         case `private`
-        /// Shared by the invocations of a workgroup.
         case workgroup
-        /// Constants bound from a buffer.
         case uniform
-        /// A buffer bound for reading, or for reading and writing.
         case storage(written: Bool)
     }
 }

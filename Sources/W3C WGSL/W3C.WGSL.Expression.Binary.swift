@@ -1,6 +1,5 @@
 extension W3C.WGSL.Expression {
 
-    /// An infix operator, by its spelling.
     public enum Binary: String, Sendable, Hashable, CaseIterable {
         case plus = "+"
         case minus = "-"

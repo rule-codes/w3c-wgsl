@@ -1,17 +1,12 @@
 extension W3C.WGSL {
-    /// An expression.
     public indirect enum Expression: Sendable, Hashable {
         case name(String)
         case bool(Bool)
         case i32(Int32)
         case u32(UInt32)
-        /// An `f32` by its bit pattern, written as an exact hexadecimal literal. A NaN or an infinity has no literal and
-        /// is written as a bit cast, which a const-expression may not give: a generator writes those some other way.
         case f32(UInt32)
         case call(String, [Self])
-        /// A value constructed as a type: a conversion, or a vector or array of its components.
         case construct(Kind, [Self])
-        /// The same bits as another type.
         case bitcast(Kind, Self)
         case member(Self, String)
         case element(Self, Self)
@@ -38,7 +33,6 @@ extension W3C.WGSL.Expression: CustomStringConvertible {
         }
     }
 
-    /// An `f32` as a hexadecimal literal, exact for every finite value.
     private static func literal(_ bits: UInt32) -> String {
         let sign = bits >> 31 == 1 ? "-" : ""
         let exponent = Int((bits >> 23) & 0xFF)
@@ -55,7 +49,6 @@ extension W3C.WGSL.Expression: CustomStringConvertible {
         expressions.map { $0.description }.joined(separator: ", ")
     }
 
-    /// The text as an operand: in parentheses when it is compound, or a negative literal.
     private var operand: String {
         switch self {
         case .unary, .binary: "(\(self))"
