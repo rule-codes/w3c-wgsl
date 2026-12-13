@@ -10,11 +10,3 @@ extension W3C.WGSL.Source {
         }
     }
 }
-
-extension W3C.WGSL.Source.Binding {
-    @_disfavoredOverload
-    @available(*, deprecated, message: "rewrite: Binding.init(group: Ordinal(UInt($0)), binding: Ordinal(UInt($1)))")
-    public init<Number: BinaryInteger>(group: Number, binding: Number) {
-        self.init(group: Ordinal(UInt(group)), binding: Ordinal(UInt(binding)))
-    }
-}
