@@ -4,6 +4,13 @@ Use this package to build source text in WGSL, the WebGPU Shading Language of th
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/w3c-wgsl", branch: "main")`
+- `.product(name: "W3C WGSL", package: "w3c-wgsl")`
+
 ## Products
 
 - `W3C WGSL` (library)
