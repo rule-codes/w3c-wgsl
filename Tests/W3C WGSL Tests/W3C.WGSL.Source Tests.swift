@@ -107,6 +107,36 @@ extension `WGSL Tests` {
         }
 
         @Test
+        func `A helper function, its variables and a plain structure are written without attributes`() {
+            let source = W3C.WGSL.Source([
+                .structure(.init(name: "Pair", members: [.init(.u32, "first"), .init(.u32, "second")])),
+                .function(
+                    .init(
+                        result: .u32,
+                        name: "twice",
+                        parameters: [.init(.u32, "a")],
+                        body: [.var(.u32, "sum", .name("a")), .var(.structure("Pair"), "pair", nil), .return(.name("sum"))]
+                    )
+                ),
+            ])
+            #expect(
+                source.text == """
+                    struct Pair {
+                        first: u32,
+                        second: u32,
+                    }
+
+                    fn twice(a: u32) -> u32 {
+                        var sum: u32 = a;
+                        var pair: Pair;
+                        return sum;
+                    }
+
+                    """
+            )
+        }
+
+        @Test
         func `A vertex and a fragment stage are written with their places, built-ins, textures and sampler`() {
             let handed = W3C.WGSL.Structure(
                 name: "Handed",
