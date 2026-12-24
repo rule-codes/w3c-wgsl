@@ -1,4 +1,7 @@
+import Product_Macro
+
 extension W3C.WGSL {
+    @Memberwise
     public struct Function: Sendable, Hashable {
         public var compute: [Int]?
         public var stage: Stage?
@@ -7,24 +10,6 @@ extension W3C.WGSL {
         public var name: String
         public var parameters: [Parameter]
         public var body: [Statement]
-
-        public init(
-            compute: [Int]? = nil,
-            stage: Stage? = nil,
-            result: Kind? = nil,
-            given: Attribute? = nil,
-            name: String,
-            parameters: [Parameter],
-            body: [Statement]
-        ) {
-            self.compute = compute
-            self.stage = stage
-            self.result = result
-            self.given = given
-            self.name = name
-            self.parameters = parameters
-            self.body = body
-        }
     }
 }
 
