@@ -39,9 +39,8 @@ extension W3C.WGSL.Expression: CustomStringConvertible {
         let fraction = bits & 0x7F_FFFF
         guard exponent != 0xFF else { return "bitcast<f32>(\(bits)u)" }
         if exponent == 0, fraction == 0 { return sign + "0.0f" }
-        var digits = String(fraction << 1, radix: 16)
-        digits = String(repeating: "0", count: 6 - digits.count) + digits
-        while digits.count > 1, digits.hasSuffix("0") { digits.removeLast() }
+        var digits = String(0x100_0000 | fraction << 1, radix: 16).dropFirst()
+        while digits.count > 1, digits.hasSuffix("0") { digits = digits.dropLast() }
         return exponent == 0 ? "\(sign)0x0.\(digits)p-126f" : "\(sign)0x1.\(digits)p\(exponent - 127)f"
     }
 

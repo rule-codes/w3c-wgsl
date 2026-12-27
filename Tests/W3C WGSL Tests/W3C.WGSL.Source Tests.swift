@@ -188,5 +188,82 @@ extension `WGSL Tests` {
                     """
             )
         }
+
+        @Test
+        func `Every type and address space is written as the standard spells it`() {
+            let kinds: [(W3C.WGSL.Kind, String)] = [
+                (.bool, "bool"), (.i32, "i32"), (.u32, "u32"), (.f32, "f32"), (.scalar(.f16), "f16"),
+                (.vector(.f16, 2), "vec2<f16>"), (.array(.f32, 3), "array<f32, 3>"), (.array(.i32, nil), "array<i32>"),
+                (.structure("Pair"), "Pair"), (.storageTexture("rgba8unorm"), "texture_storage_2d<rgba8unorm, write>"),
+                (.texture, "texture_2d<f32>"), (.sampler, "sampler"), (.atomic(.i32), "atomic<i32>"),
+            ]
+            for (kind, text) in kinds { #expect(kind.description == text) }
+            let spaces: [(W3C.WGSL.Space, String)] = [
+                (.private, "private"), (.workgroup, "workgroup"), (.uniform, "uniform"),
+                (.storage(written: true), "storage, read_write"), (.storage(written: false), "storage, read"),
+            ]
+            for (space, text) in spaces { #expect(space.description == text) }
+        }
+
+        @Test
+        func `Every form of expression is written as the standard spells it`() {
+            let sum = W3C.WGSL.Expression.binary(.name("a"), .plus, .name("b"))
+            let forms: [(W3C.WGSL.Expression, String)] = [
+                (.bool(true), "true"), (.bool(false), "false"),
+                (.i32(-3), "-3i"), (.i32(0), "0i"), (.u32(.max), "4294967295u"),
+                (.construct(.vector(.f32, 2), [.f32(0), .name("a")]), "vec2<f32>(0.0f, a)"),
+                (.bitcast(.u32, sum), "bitcast<u32>(a + b)"),
+                (.member(sum, "x"), "(a + b).x"), (.element(sum, sum), "(a + b)[a + b]"),
+                (.unary(.not, .name("a")), "!a"), (.unary(.complement, sum), "~(a + b)"),
+                (.binary(.i32(-1), .minus, .i32(0)), "(-1i) - 0i"),
+            ]
+            for (form, text) in forms { #expect(form.description == text) }
+        }
+
+        @Test
+        func `The digits of an f32 keep their leading zeros and lose their trailing ones`() {
+            func text(_ bits: UInt32) -> String { W3C.WGSL.Expression.f32(bits).description }
+            #expect(text(0x3F80_0001) == "0x1.000002p0f")
+            #expect(text(0x3FFF_FFFF) == "0x1.fffffep0f")
+            #expect(text(0x3F80_8000) == "0x1.01p0f")
+            #expect(text(0x7F7F_FFFF) == "0x1.fffffep127f")
+            #expect(text(0x0080_0000) == "0x1.0p-126f")
+            #expect(text(0x807F_FFFF) == "-0x0.fffffep-126f")
+        }
+
+        @Test
+        func `Every other statement and item is written on its own lines`() {
+            let run = W3C.WGSL.Function(
+                name: "run",
+                parameters: [],
+                body: [
+                    .loop([.if(.bool(true), [.continue]), .call("visit", [.u32(1), .name("a")])]),
+                    .return(.name("a")),
+                ]
+            )
+            let source = W3C.WGSL.Source([
+                .enable("f16"),
+                .variable(.storage(written: false), .array(.u32, nil), "input", binding: .init(group: 1, binding: 2)),
+                .function(run),
+            ])
+            #expect(
+                source.text == """
+                    enable f16;
+
+                    @group(1) @binding(2) var<storage, read> input: array<u32>;
+
+                    fn run() {
+                        loop {
+                            if (true) {
+                                continue;
+                            }
+                            visit(1u, a);
+                        }
+                        return a;
+                    }
+
+                    """
+            )
+        }
     }
 }

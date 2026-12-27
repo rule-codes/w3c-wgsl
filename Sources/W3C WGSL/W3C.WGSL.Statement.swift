@@ -13,9 +13,8 @@ extension W3C.WGSL {
 }
 
 extension W3C.WGSL.Statement {
-    func lines(_ depth: Int) -> [String] {
-        let indent = String(repeating: "    ", count: depth)
-        func inner(_ statements: [Self]) -> [String] { statements.flatMap { $0.lines(depth + 1) } }
+    func lines(indent: String) -> [String] {
+        func inner(_ statements: [Self]) -> [String] { statements.flatMap { $0.lines(indent: indent + "    ") } }
         switch self {
         case .let(let name, let value): return [indent + "let \(name) = \(value);"]
         case .var(let kind, let name, let value): return [indent + "var \(name): \(kind)" + (value.map { " = \($0)" } ?? "") + ";"]

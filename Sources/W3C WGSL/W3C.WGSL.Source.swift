@@ -24,7 +24,7 @@ extension W3C.WGSL.Source {
                 (["struct \(structure.name) {"] + structure.members.map { "    " + ($0.attribute.map { "\($0) " } ?? "") + "\($0.name): \($0.kind)," } + ["}"]).joined(separator: "\n")
 
             case .function(let function):
-                ([function.head + " {"] + function.body.flatMap { $0.lines(1) } + ["}"]).joined(separator: "\n")
+                ([function.head + " {"] + function.body.flatMap { $0.lines(indent: "    ") } + ["}"]).joined(separator: "\n")
             }
         }
         .joined(separator: "\n\n") + "\n"
