@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "W3C WGSL", targets: ["W3C WGSL"])],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
@@ -14,7 +14,7 @@ let package = Package(
         .target(
             name: "W3C WGSL",
             dependencies: [
-                .product(name: "W3C", package: "w3c"),
+                .product(name: "W3C", package: "w3c-publications"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Product Macro", package: "product"),
             ]
